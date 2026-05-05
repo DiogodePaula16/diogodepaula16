@@ -4,4 +4,4 @@ atualmente aprendi as tecnologias HTML e CSS,
 <br>
 estou me desenvolvendo nelas e partindo para JAVASCRIPT.
 <br>
-[![DiogodePaula16 stats](https://github-readme-stats.vercel.app/api?username=DiogodePaula16)](https://github.com/anuraghazra/github-readme-stats)
+![DiogodePaula16 GitHub stats](https://github-readme-stats.vercel.app/api?username=DiogodePaula16&show=reviews,discussions_started,discussions_answered,prs_merged,prs_merged_percentage)
