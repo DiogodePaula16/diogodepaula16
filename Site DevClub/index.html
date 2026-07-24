@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevClub — Aprenda a Programar do Zero ao Avançado</title>
+<meta name="description" content="Formações completas em programação, IA e automações. +30 mil alunos já passaram por aqui. Aulas práticas, mentoria semanal e diploma reconhecido pelo MEC.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bgAnimation" class="bg-animation" aria-hidden="true"></canvas>
+
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <span class="loader-bracket">&lt;</span>
+    <span class="loader-text">DevClub</span>
+    <span class="loader-bracket">/&gt;</span>
+  </div>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand">
+      <img src="assets/logo.png" alt="DevClub" class="brand-logo">
+      <span class="brand-name">DevClub</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a class="nav-link">
+        <svg class="neon-icon icon-green" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        Home
+      </a>
+      <a class="nav-link">
+        <svg class="neon-icon icon-purple" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2c-1.9-1.4-4.4-2.1-7.3-2.1v14c2.9 0 5.4.7 7.3 2.1 1.9-1.4 4.4-2.1 7.3-2.1v-14c-2.9 0-5.4.7-7.3 2.1Z"/><path d="M12 6.2v14"/></svg>
+        Aulas
+      </a>
+      <a class="nav-link">
+        <svg class="neon-icon icon-green" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/></svg>
+        Agenda
+      </a>
+      <a class="nav-link">
+        <svg class="neon-icon icon-purple" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3 20c.3-3.4 2.7-5.8 5.5-5.8S13.7 16.6 14 20"/><path d="M14.5 20c.3-2.9 2-5 4.3-5 1 0 1.9.3 2.7.9"/></svg>
+        Comunidade
+      </a>
+      <a class="nav-link">
+        <svg class="neon-icon icon-green" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M8.2 7.5V6a2 2 0 0 1 2-2h3.6a2 2 0 0 1 2 2v1.5"/><path d="M3 13h18"/></svg>
+        Vagas
+      </a>
+      <a class="nav-link">
+        <svg class="neon-icon icon-purple" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 14V13a7.8 7.8 0 0 1 15.6 0v1"/><rect x="3" y="13.2" width="3.8" height="6" rx="1.6"/><rect x="17.2" y="13.2" width="3.8" height="6" rx="1.6"/><path d="M19.2 19.2a3.2 3.2 0 0 1-3.2 3h-1.6"/></svg>
+        Suporte
+      </a>
+    </nav>
+
+    <a class="btn btn-primary btn-header">
+      Quero ser aluno
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h11.5M8 1l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <button class="burger" id="burger" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow reveal-up">
+          <span class="dot-live"></span> Formações abertas — turma 2026
+        </div>
+        <h1 class="hero-title reveal-up">
+          Programe seu <span class="text-gradient">futuro</span> do zero ao avançado
+        </h1>
+        <p class="hero-sub reveal-up">
+          Formações completas em programação, IA e automações — com professores que atuam no mercado, mentoria semanal e uma comunidade que te acompanha até a primeira vaga.
+        </p>
+
+        <div class="hero-actions reveal-up">
+          <a class="btn btn-primary btn-lg">
+            Quero começar agora
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h11.5M8 1l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg">Conhecer os professores</a>
+        </div>
+
+        <div class="hero-social-proof reveal-up">
+          <div class="avatar-stack">
+            <span class="avatar" style="--i:0"><img src="assets/aluno1.png" alt="Foto do aluno 1"></span>
+            <span class="avatar" style="--i:1"><img src="assets/aluno2.png" alt="Foto do aluno 2"></span>
+            <span class="avatar" style="--i:2"><img src="assets/aluno3.png" alt="Foto do aluno 3"></span>
+            <span class="avatar" style="--i:3"><img src="assets/aluno4.png" alt="Foto do aluno 4"></span>
+            <span class="avatar" style="--i:4"><img src="assets/aluno5.png" alt="Foto do aluno 5"></span>
+          </div>
+          <p><strong class="counter" data-target="25000">0</strong>+ alunos já passaram por aqui</p>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal-scale">
+        <div class="mockup-window">
+          <div class="mockup-topbar">
+            <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+            <span class="mockup-url">devclub.com/plataforma</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-sidebar">
+              <span class="msb-logo"></span>
+              <span class="msb-item active"></span>
+              <span class="msb-item"></span>
+              <span class="msb-item"></span>
+              <span class="msb-item"></span>
+            </div>
+            <div class="mockup-main">
+              <div class="mockup-greeting">
+                <span class="mg-title">Boa noite, Diogo <svg class="neon-icon icon-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12V5.5a1.3 1.3 0 0 1 2.6 0V11M11.6 11V4.3a1.3 1.3 0 0 1 2.6 0V11M14.2 11V5.8a1.3 1.3 0 0 1 2.6 0V13"/><path d="M9 12l-1.6 1.4a1.6 1.6 0 0 0-.2 2.2l2.6 3.3a4 4 0 0 0 3.1 1.5h1.5a4.5 4.5 0 0 0 4.5-4.5v-2.6"/></svg></span>
+                <span class="mg-sub">Continue de onde parou</span>
+              </div>
+              <div class="mockup-cards">
+                <div class="mcard mcard-green">
+                  <span class="mcard-tag">Novo</span>
+                  <div class="mcard-thumb"></div>
+                  <span class="mcard-title">Claude Code na prática</span>
+                </div>
+                <div class="mcard mcard-purple">
+                  <span class="mcard-tag">Novo</span>
+                  <div class="mcard-thumb"></div>
+                  <span class="mcard-title">Dominando o React</span>
+                </div>
+                <div class="mcard">
+                  <div class="mcard-thumb"></div>
+                  <span class="mcard-title">Trilha N8N: automações</span>
+                </div>
+              </div>
+              <div class="terminal">
+                <div class="terminal-line"><span class="t-prompt">&gt;</span> <span class="typed-text" id="typedText"></span><span class="cursor-blink">▍</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge fb-1">
+          <svg class="neon-icon icon-green" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4l10 5-10 5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M20 10v5.5"/></svg>
+          Diploma reconhecido MEC
+        </div>
+        <div class="floating-badge fb-2">
+          <svg class="neon-icon icon-purple" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8.5" width="15" height="11" rx="2.4"/><circle cx="9" cy="14" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1.3" fill="currentColor" stroke="none"/><path d="M12 8.5V5.5M9.5 5.5h5"/><path d="M2.5 12v4M21.5 12v4"/></svg>
+          Trilha Claude &amp; Claude Code
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>role para explorar</span>
+      <span class="scroll-line"></span>
+    </div>
+  </section>
+
+  <section class="companies" id="empresas">
+    <p class="companies-label reveal-up">Alunos DevClub estão nas maiores empresas do Brasil e do mundo</p>
+    <div class="marquee-wrap">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </section>
+
+  <section class="section formacoes" id="formacoes">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <span class="section-eyebrow">Formações</span>
+        <h2 class="section-title">Formações completas para aprender tudo <span class="text-gradient">do zero ao avançado</span></h2>
+      </div>
+    </div>
+
+    <div class="formacoes-scroll" id="formacoesScroll">
+      <div class="formacoes-track" id="formacoesTrack"></div>
+    </div>
+    <br>
+    <div class="container">
+      <p class="formacoes-hint reveal-up">arraste para o lado →</p>
+    </div>
+  </section>
+
+  <section class="section tecnologias">
+    <div class="container">
+      <div class="section-head center reveal-up">
+        <span class="section-eyebrow">Tecnologias</span>
+        <h2 class="section-title">Aprenda as principais tecnologias do mercado — do zero, com os <span class="text-gradient">melhores do mercado</span></h2>
+        <p class="section-desc">Um currículo vivo, atualizado com o que as empresas realmente usam. Sem enrolação, sem conteúdo defasado.</p>
+      </div>
+
+      <div class="tech-badges" id="techBadges"></div>
+    </div>
+  </section>
+
+  <section class="section alem-codigo">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <span class="section-eyebrow">Suporte completo</span>
+        <h2 class="section-title">Tudo que você precisa <span class="text-gradient">além do código</span> para evoluir mais rápido</h2>
+      </div>
+
+      <div class="benefits-grid" id="benefitsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section plataforma" id="plataforma">
+    <div class="container plataforma-grid">
+      <div class="plataforma-copy reveal-up">
+        <span class="section-eyebrow">Plataforma</span>
+        <h2 class="section-title">Uma plataforma moderna para acelerar seu progresso</h2>
+        <p class="section-desc">Aulas, comunidade, vagas exclusivas e IA — tudo em um só lugar, com suporte direto dos professores.</p>
+
+        <ul class="feature-list" id="plataformaList"></ul>
+      </div>
+
+      <div class="plataforma-visual reveal-scale">
+        <div class="mockup-window mockup-window--small">
+          <div class="mockup-topbar">
+            <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+            <span class="mockup-url">app.devclub.com</span>
+          </div>
+          <div class="mockup-body mockup-body--platform">
+            <div class="mockup-greeting">
+              <span class="mg-title">Trilhas em andamento</span>
+            </div>
+            <div class="progress-rows" id="progressRows"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section projetos" id="projetos">
+    <div class="container">
+      <div class="section-head center reveal-up">
+        <span class="section-eyebrow">Mão na massa</span>
+        <h2 class="section-title">Tudo com projetos <span class="text-gradient">práticos e reais</span></h2>
+        <p class="section-desc">Você constrói produtos de verdade — do primeiro commit ao deploy — e sai com um portfólio que fala por você.</p>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section professores" id="professores">
+    <div class="container">
+      <div class="section-head reveal-up">
+        <span class="section-eyebrow">Time</span>
+        <h2 class="section-title">Aprenda com os <span class="text-gradient">melhores</span></h2>
+      </div>
+    </div>
+    <div class="professores-scroll" id="professoresScroll">
+      <div class="professores-track" id="professoresTrack"></div>
+    </div>
+  </section>
+
+  <section class="section diplomas" id="diplomas">
+    <div class="container">
+      <div class="section-head center reveal-up">
+        <span class="section-eyebrow">Reconhecimento</span>
+        <h2 class="section-title">Escola reconhecida pelo <span class="text-gradient">MEC</span>, com diplomas oficiais</h2>
+        <p class="section-desc">Conclua sua formação e receba um diploma com validade nacional — reconhecimento de verdade para quem leva a carreira a sério.</p>
+      </div>
+
+      <div class="diplomas-grid" id="diplomasGrid"></div>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="container faq-grid">
+      <div class="faq-side reveal-up">
+        <span class="section-eyebrow">FAQ</span>
+        <h2 class="section-title">Perguntas frequentes</h2>
+        <div class="faq-support">
+          <div class="faq-support-avatar"><img src="assets/support.png" alt="Foto support"></div>
+          <p>Se ainda estiver com dúvidas, nossa equipe está à disposição:</p>
+          <a class="btn btn-whatsapp">
+            
+            Falar com o suporte
+          </a>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <section class="section cta-final" id="oferta">
+    <div class="container">
+      <div class="cta-box reveal-scale">
+        <div class="cta-orb"></div>
+        <h2 class="cta-title">Sua próxima carreira começa com uma linha de código</h2>
+        <p class="cta-sub">Junte-se a mais de 25 mil alunos que trocaram de carreira, subiram de nível ou construíram algo próprio com o DevClub.</p>
+        <a class="btn btn-primary btn-lg">
+          Quero ser aluno
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h11.5M8 1l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <span class="cta-note">Vagas limitadas por turma · Certificado incluso</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a class="brand">
+        <img src="assets/logo.png" alt="DevClub" class="brand-logo">
+        <span class="brand-name">DevClub</span>
+      </a>
+      <p>Formando programadores e especialistas em IA no Brasil inteiro, de forma prática e acessível.</p>
+      <div class="footer-social">
+        <a aria-label="Instagram" class="social-btn"><img src="assets/imagem1.png" alt="Instagram"></a>
+        <a aria-label="YouTube" class="social-btn"><img src="assets/imagem2.png" alt="YouTube"></a>
+        <a aria-label="LinkedIn" class="social-btn"><img src="assets/imagem3.png" alt="LinkedIn"></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Formações</h4>
+      <a>Front End</a>
+      <a>Back End</a>
+      <a>Full Stack</a>
+      <a>Gestor de IA</a>
+      <a>Trilha N8N</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Institucional</h4>
+      <a>Diplomas</a>
+      <a>Professores</a>
+      <a>Perguntas frequentes</a>
+      <a>Área do Aluno</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Fale conosco</h4>
+      <a>WhatsApp</a>
+      <a>contato@devclub.com</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>Feito por Diogo de Paula <svg class="neon-icon icon-green" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.6 13.2a5 5 0 0 1 7.4-6.7 5 5 0 0 1 7.4 6.7Z"/></svg>. Todos os dados e imagens aqui contidos são meramente ilustrativos.</span>
+    <span>Escola reconhecida pelo MEC</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
